@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mija Kruger - CV</title>
+    <style>
+        :root {
+            --primary-color: #1a2e40;
+            --secondary-color: #4a5d6e;
+            --sidebar-bg: #f4f6f8;
+            --text-dark: #2d3748;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+            --accent-color: #3182ce;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .cv-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        /* Header Style */
+        header {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .header-title h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .header-title h2 {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--secondary-color);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-contact {
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-dark);
+        }
+
+        .header-contact p {
+            margin-bottom: 3px;
+        }
+
+        .header-contact a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .header-contact a:hover {
+            text-decoration: underline;
+        }
+
+        /* Two-Column Layout */
+        .cv-content {
+            display: grid;
+            grid-template-columns: 1fr 2.2fr;
+            gap: 40px;
+        }
+
+        /* Left Column / Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Right Column / Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Section Styling */
+        section h3 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sidebar Specifics */
+        .sidebar-section ul {
+            list-style: none;
+        }
+
+        .sidebar-section li {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .sidebar-section .tech-category {
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--secondary-color);
+            margin-top: 12px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-section .tech-category:first-of-type {
+            margin-top: 0;
+        }
+
+        .education-item {
+            margin-bottom: 14px;
+        }
+
+        .education-item p {
+            font-size: 13px;
+        }
+
+        .education-title {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .education-meta {
+            font-size: 12px !important;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .education-eq {
+            font-size: 12px !important;
+            color: var(--secondary-color);
+            font-style: italic;
+        }
+
+        /* Main Content Specifics */
+        .profile-text {
+            font-size: 14px;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        .highlights-list {
+            list-style: none;
+        }
+
+        .highlights-list li {
+            font-size: 13.5px;
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .highlights-list li::before {
+            content: "▪";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        .experience-item {
+            margin-bottom: 20px;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 4px;
+        }
+
+        .job-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .job-title span {
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .job-company {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .job-date-location {
+            text-align: right;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .job-tag {
+            font-size: 12px;
+            font-style: italic;
+            color: var(--secondary-color);
+            margin-bottom: 6px;
+        }
+
+        .experience-item ul {
+            list-style: none;
+        }
+
+        .experience-item li {
+            font-size: 13px;
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 12px;
+            text-align: justify;
+        }
+
+        .experience-item li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+        }
+
+        .portfolio-link {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #ffffff !important;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 12px;
+            margin-top: 5px;
+            transition: background-color 0.2s ease;
+        }
+
+        .portfolio-link:hover {
+            background-color: var(--accent-color);
+            text-decoration: none !important;
+        }
+
+        @media print {
+            body {
+                background-color: #ffffff;
+            }
+            .cv-container {
+                padding: 0;
+                max-width: 100%;
+            }
+            .portfolio-link {
+                background-color: transparent;
+                color: var(--primary-color) !important;
+                border: 1px solid var(--primary-color);
+                padding: 4px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cv-container">
+    <header>
+        <div class="header-title">
+            <h1>Mija (Mia) Kruger</h1>
+            <h2>Strategic Learning & Development Specialist</h2>[cite: 1]
+        </div>
+        <div class="header-contact">
+            <p>📍 Cape Town, South Africa (Relocating to UK, August 2026)</p>
+            <p>📱 +27 72 610 4223 | ✉️ <a href="mailto:krugermija@gmail.com">krugermija@gmail.com</a></p>[cite: 1]
+            <p>🔗 <a href="https://www.linkedin.com/in/mija-kruger-140719259/" target="_blank">linkedin.com/in/mija-kruger-140719259/</a></p>[cite: 1]
+        </div>
+    </header>
+
+    <div class="cv-content">
+        <!-- LEFT COLUMN -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <h3>Portfolio & Media</h3>
+                <ul>
+                    <li>📁 <a href="#" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">View Live Case Studies</a></li>[cite: 1]
+                    <li style="margin-top: 4px;">📺 <a href="https://www.youtube.com/" target="_blank" style="color: var(--text-dark); text-decoration: none;">TagAssist Video Demo</a></li>[cite: 1]
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Technical Toolkit</h3>[cite: 1]
+                <div class="tech-category">LMS Platforms</div>[cite: 1]
+                <ul>
+                    <li>• TalentLMS & Architecture</li>[cite: 1]
+                    <li>• Skillsoft Percipio</li>[cite: 1]
+                    <li>• Zoho System Ecosystem</li>[cite: 1]
+                </ul>
+                <div class="tech-category">Content & AI Innovation</div>[cite: 1]
+                <ul>
+                    <li>• Multimodal AI Engineering</li>[cite: 1]
+                    <li>• NotebookLM Integration</li>[cite: 1]
+                    <li>• Loom & Video Production</li>[cite: 1]
+                    <li>• Canva & Visual Assets</li>[cite: 1]
+                </ul>
+                <div class="tech-category">Methodologies</div>[cite: 1]
+                <ul>
+                    <li>• Systems Change Management</li>[cite: 1]
+                    <li>• Interactive Gamification</li>[cite: 1]
+                    <li>• Workflow Optimization</li>[cite: 1]
+                    <li>• ROI Impact Metrics</li>[cite: 1]
+                    <li>• Train-The-Trainer (TTT)</li>[cite: 1]
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Education & Credentials</h3>[cite: 1]
+                
+                <div class="education-item">
+                    <p class="education-title">B.Ed Honours | Learning Support</p>[cite: 1]
+                    <p class="education-meta">University of Pretoria (2018) • <strong>Distinction</strong></p>[cite: 1]
+                    <p class="education-eq">UK Equivalent: RQF Level 7 (Master's)</p>[cite: 1]
+                    <p class="education-meta" style="margin-top: 2px;">🏆 Academic Honorary Colors (SRC)</p>[cite: 1]
+                </div>
+
+                <div class="education-item">
+                    <p class="education-title">B.Ed | Early Childhood & Foundation Phase</p>[cite: 1]
+                    <p class="education-meta">University of Pretoria (2016)</p>[cite: 1]
+                    <p class="education-eq">UK Equivalent: RQF Level 6</p>[cite: 1]
+                </div>
+
+                <div class="education-item">
+                    <p class="education-title" style="font-size: 12px;">SACE Registered Educator</p>[cite: 1]
+                    <p class="education-meta">Registration No: 12307525</p>[cite: 1]
+                </div>
+
+                <div class="education-item">
+                    <p class="education-title" style="font-size: 12px;">IBMI Certified Professional</p>[cite: 1]
+                    <p class="education-meta">Leadership & HR Management</p>[cite: 1]
+                </div>
+
+                <div class="education-item">
+                    <p class="education-title" style="font-size: 12px;">Digital Learning & Gamification</p>[cite: 1]
+                    <p class="education-meta">Future AI Tech University (In Progress)</p>[cite: 1]
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="main-content">
+            <section>
+                <h3>Professional Profile</h3>[cite: 1]
+                <p class="profile-text">
+                    A strategic, systems-thinking L&D Professional with a proven track record of bridging the gap between advanced digital infrastructure and human potential[cite: 1]. Specializes in deploying scalable Learning Management System (LMS) architectures, mitigating organizational tech friction, and implementing practical AI-driven tools to optimize training engagement and maximize ROI[cite: 1]. Experienced in navigating complex change management within fast-paced global environments[cite: 1].
+                </p>
+            </section>
+
+            <section>
+                <h3>Strategic Milestones</h3>
+                <ul class="highlights-list">
+                    <li><strong>LMS Case Study:</strong> Re-engineered internal corporate learning paths, generating a globally featured success story published by <strong>TalentLMS</strong>[cite: 1].</li>
+                    <li><strong>AI Product Launch:</strong> Directed the end-to-end operational blueprint, stakeholder mapping, and rollout of the <strong>TagAssist AI Dashboard Chatbot</strong>[cite: 1].</li>
+                    <li><strong>Program Accreditation:</strong> Designed custom technical software optimization courses that achieved official training accreditation from the <strong>PGA of America</strong>[cite: 1].</li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Professional Experience</h3>[cite: 1]
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="job-title">Learning & Development Specialist</span>
+                            <div class="job-company">Tagmarshal</div>[cite: 1]
+                        </div>
+                        <div class="job-date-location">
+                            <p><strong>March 2024 – Present</strong></p>[cite: 1]
+                            <p>Cape Town (Remote)</p>[cite: 1]
+                        </div>
+                    </div>
+                    <div class="job-tag">Global leader in golf course intelligence intelligence ecosystem • 🏆 <strong>Team of the Year 2025</strong></div>[cite: 1]
+                    <ul>
+                        <li><strong>AI Chatbot Deployment:</strong> Spearheaded the cross-functional development of "TagAssist," synthesizing multi-stakeholder feedback loop metrics into an automated, highly-rated product support channel[cite: 1].</li>
+                        <li><strong>System Change Management:</strong> Orchestrated internal adoption strategies and workflow alignments for proprietary custom Zoho builds, drastically reducing system launch friction[cite: 1].</li>
+                        <li><strong>Gamified Training Ecosystems:</strong> Conceptualized and built interactive software simulation activities directly within the LMS, providing risk-free environments to optimize customer onboarding[cite: 1].</li>
+                        <li><strong>Global Strategy & Localization:</strong> Managed international video content pipelines and translation architectures in sync with Global Customer Success hubs to support a diversified client base[cite: 1].</li>
+                        <li><strong>Leadership Infrastructure:</strong> Governed the operational orchestration of the formal Leadership Development Program alongside Lockstep, managing external facilitators and steering internal compliance[cite: 1].</li>
+                    </ul>
+                    <a href="https://www.talentlms.com/" target="_blank" class="portfolio-link">Read TalentLMS Case Study</a>[cite: 1]
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="job-title">L&D Consultant</span>
+                            <div class="job-company">Migarda Investments & Bluetech / Crowe DNA</div>[cite: 1]
+                        </div>
+                        <div class="job-date-location">
+                            <p><strong>2021 – 2024</strong></p>[cite: 1]
+                            <p>Remote</p>[cite: 1]
+                        </div>
+                    </div>
+                    <ul>
+                        <li><strong>Enterprise LMS Deployments:</strong> Structured corporate-wide Skillsoft Percipio software implementations and engineered accompanying technical platform administration manuals[cite: 1].</li>
+                        <li><strong>Performance Coaching:</strong> Formulated scalable "Train-The-Trainer" (TTT) frameworks and targeted product compliance coaching models for authorized Telkom retail networks[cite: 1].</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="job-title">Educational Centre Project Manager</span>
+                            <div class="job-company">Pebbles Project (NGO)</div>[cite: 1]
+                        </div>
+                        <div class="job-date-location">
+                            <p><strong>2020 – 2021</strong></p>[cite: 1]
+                            <p>Stellenbosch, SA</p>[cite: 1]
+                        </div>
+                    </div>
+                    <ul>
+                        <li><strong>Instructional Operations:</strong> Managed educational facilitators across five separate regional learning centers, directing multi-grade academic systems, professional standards compliance, and performance reviews[cite: 1].</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="job-title">Business Owner & Learning Specialist</span>
+                            <div class="job-company">MJ Tutoring // Educational Centre</div>[cite: 1]
+                        </div>
+                        <div class="job-date-location">
+                            <p><strong>Jan 2018 – Jan 2020</strong></p>[cite: 1]
+                            <p>Tokyo, Japan & Remote</p>[cite: 1]
+                        </div>
+                    </div>
+                    <div class="job-tag">International practice and digital transformation execution</div>[cite: 1]
+                    <ul>
+                        <li><strong>Remedial Customization:</strong> Designed bespoke clinical remediation frameworks and targeted developmental milestones for learners presenting severe instructional barriers[cite: 1].</li>
+                        <li><strong>EdTech Evangelism:</strong> Audited, deployed, and managed educational applications to increase learning continuity, directly instructing parents on technological integrations for home tracking[cite: 1].</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
